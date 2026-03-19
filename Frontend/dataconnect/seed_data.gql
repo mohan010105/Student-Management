@@ -1,0 +1,89 @@
+mutation SeedData @transaction @auth(level: USER, insecureReason: "Seed data operations are only performed by authenticated users and are safe to expose.") {
+  user_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      role: "student"
+    },
+    {
+      id: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      role: "student"
+    },
+    {
+      id: "12345678-90ab-cdef-1234-567890abcdef",
+      displayName: "Charlie Brown",
+      email: "charlie.brown@example.com",
+      role: "instructor"
+    }
+  ])
+  course_insertMany(data: [
+    {
+      id: "c0a1b2c3-d4e5-f678-9012-34567890abcd",
+      courseCode: "CS101",
+      title: "Introduction to Computer Science",
+      creditHours: 3,
+      department: "Computer Science",
+      description: "A foundational course in computer science concepts."
+    },
+    {
+      id: "c4e5f678-9012-3456-7890-abcdef123456",
+      courseCode: "MA201",
+      title: "Calculus I",
+      creditHours: 4,
+      department: "Mathematics",
+      description: "First course in differential and integral calculus."
+    },
+    {
+      id: "10293847-5647-3829-1029-384756473829",
+      courseCode: "EN101",
+      title: "English Composition",
+      creditHours: 3,
+      department: "English",
+      description: "Develops fundamental writing and critical thinking skills."
+    }
+  ])
+  enrollment_insertMany(data: [
+    {
+      studentId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      courseId: "c0a1b2c3-d4e5-f678-9012-34567890abcd",
+      enrollmentDate: "2023-09-01",
+      academicYear: "2023-2024",
+      status: "active"
+    },
+    {
+      studentId: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+      courseId: "c0a1b2c3-d4e5-f678-9012-34567890abcd",
+      enrollmentDate: "2023-09-01",
+      academicYear: "2023-2024",
+      status: "active"
+    },
+    {
+      studentId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      courseId: "c4e5f678-9012-3456-7890-abcdef123456",
+      enrollmentDate: "2023-09-01",
+      academicYear: "2023-2024",
+      status: "active"
+    }
+  ])
+  grade_insertMany(data: [
+    {
+      enrollmentStudentId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      enrollmentCourseId: "c0a1b2c3-d4e5-f678-9012-34567890abcd",
+      score: "A",
+      dateRecorded: "2023-12-15",
+      gradeType: "Final",
+      instructorNotes: "Excellent work"
+    },
+    {
+      enrollmentStudentId: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+      enrollmentCourseId: "c0a1b2c3-d4e5-f678-9012-34567890abcd",
+      score: "B+",
+      dateRecorded: "2023-12-15",
+      gradeType: "Final",
+      instructorNotes: "Good effort"
+    }
+  ])
+}

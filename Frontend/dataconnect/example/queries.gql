@@ -1,0 +1,41 @@
+query ListAllCourses @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  courses {
+    id
+    courseCode
+    title
+    creditHours
+    department
+  }
+}
+
+query GetStudentProfile @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  student(key: {id_expr: "auth.uid"}) {
+    firstName
+    lastName
+    email
+    studentId
+    enrollments_on_student {
+      course {
+        courseCode
+        title
+      }
+      academicYear
+      status
+    }
+  }
+}
+
+mutation RecordGrade($enrollmentStudentId: UUID!, $enrollmentCourseId: UUID!, $score: String!, $dateRecorded: Date!) @auth(level: USER) {
+  grade_insert(data: {
+    enrollmentStudentId: $enrollmentStudentId,
+    enrollmentCourseId: $enrollmentCourseId,
+    score: $score,
+    dateRecorded: $dateRecorded
+  })
+}
+
+mutation UpdateStudentAddress($studentId: UUID!, $newAddress: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  student_update(key: {id: $studentId}, data: {
+    address: $newAddress
+  })
+}
